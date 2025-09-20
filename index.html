@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubuntu 24.04 LTS - Harshvardhan's Desktop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Boot Screen -->
+    <div id="boot-screen" class="boot-screen">
+        <div class="ubuntu-logo">
+            <div class="logo-circle">
+                <div class="logo-inner"></div>
+            </div>
+        </div>
+        <div class="boot-text">Ubuntu</div>
+        <div class="boot-subtext">Loading...</div>
+        <div class="loading-dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+
+    <!-- Desktop Environment -->
+    <div id="desktop" class="desktop hidden">
+        <!-- Desktop Background -->
+        <div class="desktop-background"></div>
+        
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav hidden" id="mobile-nav">
+            <div class="mobile-nav-header">
+                <h2>Applications</h2>
+                <button class="mobile-nav-close" id="mobile-nav-close">&times;</button>
+            </div>
+            <div class="mobile-nav-content">
+                <div class="mobile-app" data-app="file-manager">
+                    <div class="mobile-app-icon file-manager-icon"></div>
+                    <span>Files</span>
+                </div>
+                <div class="mobile-app" data-app="terminal">
+                    <div class="mobile-app-icon terminal-icon"></div>
+                    <span>Terminal</span>
+                </div>
+                <div class="mobile-app" data-app="text-editor">
+                    <div class="mobile-app-icon text-editor-icon"></div>
+                    <span>Text Editor</span>
+                </div>
+                <div class="mobile-app" data-app="mail">
+                    <div class="mobile-app-icon mail-icon"></div>
+                    <span>Mail</span>
+                </div>
+                <div class="mobile-app" data-app="settings">
+                    <div class="mobile-app-icon settings-icon"></div>
+                    <span>Settings</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Desktop Icons -->
+        <div class="desktop-icons">
+            <div class="desktop-icon" data-app="file-manager">
+                <div class="icon-image file-manager-icon"></div>
+                <div class="icon-label">Files</div>
+            </div>
+            <div class="desktop-icon" data-app="terminal">
+                <div class="icon-image terminal-icon"></div>
+                <div class="icon-label">Terminal</div>
+            </div>
+            <div class="desktop-icon" data-app="text-editor">
+                <div class="icon-image text-editor-icon"></div>
+                <div class="icon-label">README.md</div>
+            </div>
+            <div class="desktop-icon" data-app="mail">
+                <div class="icon-image mail-icon"></div>
+                <div class="icon-label">Mail</div>
+            </div>
+        </div>
+
+        <!-- Right-click Context Menu -->
+        <div id="context-menu" class="context-menu hidden">
+            <div class="context-item" data-action="open-terminal">Open Terminal</div>
+            <div class="context-item" data-action="compose-email">Compose Email</div>
+            <div class="context-item" data-action="refresh">Refresh</div>
+            <div class="context-separator"></div>
+            <div class="context-item" data-action="properties">Properties</div>
+        </div>
+
+        <!-- Windows Container -->
+        <div class="windows-container">
+            <!-- Terminal Window -->
+            <div id="terminal-window" class="window hidden" data-app="terminal">
+                <div class="window-titlebar">
+                    <div class="window-controls">
+                        <button class="window-control minimize"></button>
+                        <button class="window-control maximize"></button>
+                        <button class="window-control close"></button>
+                    </div>
+                    <div class="window-title">harshvardhan@harshvardhan-laptop: ~</div>
+                </div>
+                <div class="window-content terminal-content">
+                    <div class="terminal-output" id="terminal-output">
+                        <div class="terminal-line">Welcome to Ubuntu 24.04 LTS (GNU/Linux 6.8.0-45-generic x86_64)</div>
+                        <div class="terminal-line"> * Documentation:  https://help.ubuntu.com</div>
+                        <div class="terminal-line"> * Management:     https://landscape.canonical.com</div>
+                        <div class="terminal-line"> * Support:        https://ubuntu.com/advantage</div>
+                        <div class="terminal-line"></div>
+                        <div class="terminal-line">Last login: Sat Sep 20 04:00:00 2025 from 192.168.1.1</div>
+                        <div class="terminal-line"></div>
+                        <div class="terminal-prompt">
+                            <span class="prompt-user">harshvardhan@harshvardhan-laptop</span>:<span class="prompt-path">~</span>$ 
+                        </div>
+                    </div>
+                    <div class="terminal-input">
+                        <span class="current-prompt">
+                            <span class="prompt-user">harshvardhan@harshvardhan-laptop</span>:<span class="prompt-path">~</span>$ 
+                        </span>
+                        <input type="text" id="terminal-command" autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Manager Window -->
+            <div id="file-manager-window" class="window hidden" data-app="file-manager">
+                <div class="window-titlebar">
+                    <div class="window-controls">
+                        <button class="window-control minimize"></button>
+                        <button class="window-control maximize"></button>
+                        <button class="window-control close"></button>
+                    </div>
+                    <div class="window-title">Files</div>
+                </div>
+                <div class="window-content file-manager-content">
+                    <div class="file-manager-sidebar">
+                        <div class="sidebar-section">
+                            <div class="sidebar-item active" data-path="/home/harshvardhan">
+                                <div class="sidebar-icon home-icon"></div>
+                                Home
+                            </div>
+                            <div class="sidebar-item" data-path="/home/harshvardhan/Desktop">
+                                <div class="sidebar-icon desktop-icon"></div>
+                                Desktop
+                            </div>
+                            <div class="sidebar-item" data-path="/home/harshvardhan/Documents">
+                                <div class="sidebar-icon documents-icon"></div>
+                                Documents
+                            </div>
+                            <div class="sidebar-item" data-path="/home/harshvardhan/Downloads">
+                                <div class="sidebar-icon downloads-icon"></div>
+                                Downloads
+                            </div>
+                            <div class="sidebar-item" data-path="/home/harshvardhan/Projects">
+                                <div class="sidebar-icon projects-icon"></div>
+                                Projects
+                            </div>
+                        </div>
+                    </div>
+                    <div class="file-manager-main">
+                        <div class="file-manager-toolbar">
+                            <div class="toolbar-path">
+                                <span class="path-segment" data-path="/home/harshvardhan">Home</span>
+                            </div>
+                        </div>
+                        <div class="file-manager-view" id="file-view">
+                            <!-- Files will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Editor Window -->
+            <div id="text-editor-window" class="window hidden" data-app="text-editor">
+                <div class="window-titlebar">
+                    <div class="window-controls">
+                        <button class="window-control minimize"></button>
+                        <button class="window-control maximize"></button>
+                        <button class="window-control close"></button>
+                    </div>
+                    <div class="window-title">README.md - Text Editor</div>
+                </div>
+                <div class="window-content text-editor-content">
+                    <div class="editor-content" id="editor-content">
+# Harshvardhan Verma - Portfolio
+
+## About Me
+Full Stack Developer & Chess Player passionate about creating modern web applications with clean code and creative solutions.
+
+## Contact Information
+- **Email:** erharshvardhanverma@gmail.com
+- **Phone:** +91-7415808345  
+- **GitHub:** github.com/harshgambit
+- **Location:** Indore, MP, India
+
+## Education
+### Bachelor of Technology - Computer Science and Engineering
+- **Institution:** Sri Aurobindo Institute of Technology - RGPV
+- **Duration:** Aug 2022 - June 2025
+- **CGPA:** 7.1
+
+### Polytechnic Diploma - Computer Science  
+- **Institution:** Shri Vaishnav Polytechnic College - RGPV
+- **Duration:** Aug 2019 - June 2022
+- **SGPA:** 7.7
+
+## Technical Skills
+- **Languages:** C, C++, JavaScript, Python
+- **Frameworks:** React.js, Node.js, Express.js
+- **Databases:** MongoDB, SQL
+- **Tools:** Git, VSCode, GitHub, NumPy
+- **Concepts:** Data Structures, Algorithms, OOPs
+- **Currently Learning:** QisKit (Quantum Computing)
+
+## Experience
+### Web Developer Intern - Coddies (February 2024)
+- Successfully resolved MongoDB data storage issues and fixed image upload functionality
+- Developed and deployed attendance tracking system with coin generation features  
+- Implemented super admin dashboard with dynamic rendering capabilities
+- Collaborated on frontend/backend development and deployed on Vercel/Netlify
+
+## Featured Projects
+
+### 1. News Ride
+**Description:** News web application providing access to various news categories with real-time updates
+**Technologies:** HTML, Bootstrap, React.js, News API
+**Features:** Responsive design, Multiple news categories, Real-time news fetching, Clean navigation
+
+### 2. Anonymous Blogger  
+**Description:** Blog platform enabling anonymous posting with admin moderation system
+**Technologies:** HTML, CSS, JavaScript, MongoDB, Node.js, Express.js, EJS
+**Features:** Anonymous posting, Admin moderation, Email-based filtering, Freedom of speech focus
+
+### 3. Dev Media
+**Description:** UI project showcasing responsive design and mobile-friendly features
+**Technologies:** React, Material-UI, JavaScript, HTML, CSS
+**Features:** Responsive design, Mobile-friendly interface, Modern UI components
+
+---
+*This README file is part of Harshvardhan's digital portfolio system running on Ubuntu 24.04 LTS*
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mail Client Window -->
+            <div id="mail-window" class="window hidden" data-app="mail">
+                <div class="window-titlebar">
+                    <div class="window-controls">
+                        <button class="window-control minimize"></button>
+                        <button class="window-control maximize"></button>
+                        <button class="window-control close"></button>
+                    </div>
+                    <div class="window-title">Mail - Compose Email</div>
+                </div>
+                <div class="window-content mail-content">
+                    <div class="mail-sidebar">
+                        <button class="mail-action-btn compose-btn active" id="compose-btn">
+                            <div class="btn-icon compose-icon"></div>
+                            Compose
+                        </button>
+                        <div class="mail-section">
+                            <h4>Quick Templates</h4>
+                            <div class="template-item" data-template="job">Job Application</div>
+                            <div class="template-item" data-template="collaboration">Project Collaboration</div>
+                            <div class="template-item" data-template="inquiry">Professional Inquiry</div>
+                        </div>
+                        <div class="mail-section">
+                            <h4>Contact Info</h4>
+                            <div class="contact-item">
+                                <strong>Name:</strong> Harshvardhan Verma
+                            </div>
+                            <div class="contact-item">
+                                <strong>Email:</strong> erharshvardhanverma@gmail.com
+                            </div>
+                            <div class="contact-item">
+                                <strong>Phone:</strong> +91-7415808345
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mail-main">
+                        <div class="compose-form" id="compose-form">
+                            <div class="form-group">
+                                <label for="mail-to">To:</label>
+                                <input type="email" id="mail-to" class="mail-input" placeholder="recipient@example.com" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="mail-subject">Subject:</label>
+                                <input type="text" id="mail-subject" class="mail-input" placeholder="Enter subject">
+                            </div>
+                            <div class="form-group">
+                                <label for="mail-message">Message:</label>
+                                <textarea id="mail-message" class="mail-textarea" placeholder="Type your message here..."></textarea>
+                            </div>
+                            <div class="mail-actions">
+                                <button class="btn btn--primary" id="send-email">
+                                    <span class="btn-icon send-icon"></span>
+                                    Send Email
+                                </button>
+                                <button class="btn btn--secondary" id="clear-email">Clear</button>
+                            </div>
+                        </div>
+                        <div class="email-success hidden" id="email-success">
+                            <div class="success-icon">✓</div>
+                            <h3>Email sent successfully!</h3>
+                            <p>Your message has been delivered to <span id="sent-to-email"></span></p>
+                            <button class="btn btn--primary" id="compose-new">Compose New Email</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Settings Window -->
+            <div id="settings-window" class="window hidden" data-app="settings">
+                <div class="window-titlebar">
+                    <div class="window-controls">
+                        <button class="window-control minimize"></button>
+                        <button class="window-control maximize"></button>
+                        <button class="window-control close"></button>
+                    </div>
+                    <div class="window-title">Settings</div>
+                </div>
+                <div class="window-content settings-content">
+                    <div class="settings-sidebar">
+                        <div class="settings-category active" data-category="about">
+                            <div class="category-icon about-icon"></div>
+                            About
+                        </div>
+                        <div class="settings-category" data-category="network">
+                            <div class="category-icon network-icon"></div>
+                            Network
+                        </div>
+                        <div class="settings-category" data-category="users">
+                            <div class="category-icon users-icon"></div>
+                            Users
+                        </div>
+                        <div class="settings-category" data-category="contact">
+                            <div class="category-icon contact-icon"></div>
+                            Contact
+                        </div>
+                    </div>
+                    <div class="settings-main">
+                        <div class="settings-panel active" data-panel="about">
+                            <h3>About This System</h3>
+                            <div class="system-info">
+                                <div class="info-row">
+                                    <strong>Device name:</strong> harshvardhan-laptop
+                                </div>
+                                <div class="info-row">
+                                    <strong>Memory:</strong> 16.0 GiB
+                                </div>
+                                <div class="info-row">
+                                    <strong>Processor:</strong> Intel® Core™ i7-10750H CPU @ 2.60GHz × 12
+                                </div>
+                                <div class="info-row">
+                                    <strong>Graphics:</strong> NVIDIA GeForce GTX 1650 Ti
+                                </div>
+                                <div class="info-row">
+                                    <strong>Disk Capacity:</strong> 1.0 TB
+                                </div>
+                                <div class="info-row">
+                                    <strong>OS Name:</strong> Ubuntu 24.04 LTS
+                                </div>
+                                <div class="info-row">
+                                    <strong>OS Type:</strong> 64-bit
+                                </div>
+                                <div class="info-row">
+                                    <strong>GNOME Version:</strong> 46.0
+                                </div>
+                                <div class="info-row">
+                                    <strong>Kernel Version:</strong> Linux 6.8.0-45-generic
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-panel" data-panel="network">
+                            <h3>Network Profiles</h3>
+                            <div class="network-profiles">
+                                <div class="profile-item">
+                                    <strong>GitHub:</strong> <a href="https://github.com/harshgambit" target="_blank">github.com/harshgambit</a>
+                                </div>
+                                <div class="profile-item">
+                                    <strong>Email:</strong> erharshvardhanverma@gmail.com
+                                </div>
+                                <div class="profile-item">
+                                    <strong>Portfolio Status:</strong> <span class="status-active">Active</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-panel" data-panel="users">
+                            <h3>User Account</h3>
+                            <div class="user-info">
+                                <div class="user-avatar"></div>
+                                <div class="user-details">
+                                    <div class="user-name">Harshvardhan Verma</div>
+                                    <div class="user-role">Full Stack Developer</div>
+                                    <div class="user-status">Chess Player & Problem Solver</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-panel" data-panel="contact">
+                            <h3>Contact Information</h3>
+                            <div class="contact-section">
+                                <div class="contact-details">
+                                    <div class="contact-row">
+                                        <strong>Name:</strong> Harshvardhan Verma
+                                    </div>
+                                    <div class="contact-row">
+                                        <strong>Email:</strong> erharshvardhanverma@gmail.com
+                                    </div>
+                                    <div class="contact-row">
+                                        <strong>Phone:</strong> +91-7415808345
+                                    </div>
+                                    <div class="contact-row">
+                                        <strong>GitHub:</strong> <a href="https://github.com/harshgambit" target="_blank">github.com/harshgambit</a>
+                                    </div>
+                                    <div class="contact-row">
+                                        <strong>Location:</strong> Indore, MP, India
+                                    </div>
+                                </div>
+                                <div class="contact-actions">
+                                    <button class="btn btn--primary" id="write-email-btn">
+                                        <span class="btn-icon mail-icon"></span>
+                                        Write Email
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Taskbar/Dock -->
+        <div class="taskbar">
+            <div class="taskbar-left">
+                <!-- Applications Menu / Mobile Menu Button -->
+                <div class="app-menu" id="app-menu">
+                    <div class="app-grid-icon mobile-menu-icon">☰</div>
+                    <div class="app-grid-icon desktop-menu-icon">⋮</div>
+                </div>
+                
+                <!-- Active Applications -->
+                <div class="taskbar-apps" id="taskbar-apps">
+                    <div class="taskbar-app" data-app="file-manager">
+                        <div class="app-icon file-manager-icon"></div>
+                    </div>
+                    <div class="taskbar-app" data-app="terminal">
+                        <div class="app-icon terminal-icon"></div>
+                    </div>
+                    <div class="taskbar-app" data-app="text-editor">
+                        <div class="app-icon text-editor-icon"></div>
+                    </div>
+                    <div class="taskbar-app" data-app="mail">
+                        <div class="app-icon mail-icon"></div>
+                    </div>
+                    <div class="taskbar-app" data-app="settings">
+                        <div class="app-icon settings-icon"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="taskbar-center">
+                <div class="current-time" id="current-time"></div>
+            </div>
+            
+            <div class="taskbar-right">
+                <div class="system-tray">
+                    <div class="tray-item network-indicator">📶</div>
+                    <div class="tray-item battery-indicator">🔋</div>
+                    <div class="tray-item volume-indicator">🔊</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Applications Menu -->
+        <div id="applications-menu" class="applications-menu hidden">
+            <div class="menu-header">
+                <div class="search-box">
+                    <input type="text" placeholder="Type to search..." id="app-search">
+                </div>
+            </div>
+            <div class="menu-content">
+                <div class="app-categories">
+                    <div class="app-category active" data-category="all">All</div>
+                    <div class="app-category" data-category="development">Development</div>
+                    <div class="app-category" data-category="utilities">Utilities</div>
+                    <div class="app-category" data-category="communication">Communication</div>
+                </div>
+                <div class="apps-grid">
+                    <div class="menu-app" data-app="file-manager" data-category="utilities">
+                        <div class="menu-app-icon file-manager-icon"></div>
+                        <div class="menu-app-name">Files</div>
+                    </div>
+                    <div class="menu-app" data-app="terminal" data-category="development">
+                        <div class="menu-app-icon terminal-icon"></div>
+                        <div class="menu-app-name">Terminal</div>
+                    </div>
+                    <div class="menu-app" data-app="text-editor" data-category="development">
+                        <div class="menu-app-icon text-editor-icon"></div>
+                        <div class="menu-app-name">Text Editor</div>
+                    </div>
+                    <div class="menu-app" data-app="mail" data-category="communication">
+                        <div class="menu-app-icon mail-icon"></div>
+                        <div class="menu-app-name">Mail</div>
+                    </div>
+                    <div class="menu-app" data-app="settings" data-category="utilities">
+                        <div class="menu-app-icon settings-icon"></div>
+                        <div class="menu-app-name">Settings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JARVIS Assistant -->
+        <div class="jarvis-widget" id="jarvis-widget">
+            <div class="jarvis-indicator"></div>
+            <div class="jarvis-text">JARVIS</div>
+        </div>
+
+        <!-- JARVIS Notification -->
+        <div id="jarvis-notification" class="jarvis-notification hidden">
+            <div class="notification-content">
+                <div class="notification-title">JARVIS System Assistant</div>
+                <div class="notification-message" id="notification-message">
+                    Welcome to Harshvardhan's Ubuntu desktop! I'm here to help you explore his portfolio. Try typing 'help' in the terminal or ask me anything about his work.
+                </div>
+            </div>
+            <button class="notification-close">&times;</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
